@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madrid China Subsequent Designation — Fee Calculator &amp; Timing (2026)</title>
+<meta name="description" content="Adding China to an existing international registration later: the WIPO fee is CHF 300 plus China's individual fee of CHF 220 first class / 110 each additional (Notice 9/2026). The fee is not prorated — it covers only the remaining term. Calculate the cost and check the timing traps.">
+<link rel="canonical" href="https://huaqingip.com/madrid-china/subsequent-designation.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Madrid China Subsequent Designation Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://huaqingip.com/madrid-china/subsequent-designation.html",
+  "description": "Client-side calculator for the WIPO fee to add China to an existing Madrid international registration after filing: CHF 300 basic fee plus China individual fees, with the remaining-term and renewal implications.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
+  "provider": { "@type": "Organization", "name": "Huaqing Innovation (Huaqing IP)", "url": "https://huaqingip.com" },
+  "softwareVersion": "2026.12",
+  "featureList": [
+    "WIPO basic fee for a subsequent designation (Schedule of Fees item 5.1, CHF 300)",
+    "China individual fee for a subsequent designation (CHF 220 first class, CHF 110 each additional; CHF 661/331 collective) per WIPO Notice 9/2026",
+    "Shows that the fee is flat and covers only the remaining term — no proration",
+    "Projects the China renewal fee due at the end of the current 10-year term",
+    "Flags the 18-month CNIPA examination and the 15-day provisional-refusal window",
+    "Runs entirely in the browser; no data is collected"
+  ]
+}
+</script>
+<style>
+:root{--bg:#0f1420;--card:#182031;--line:#27324a;--txt:#e8edf6;--mut:#9aa7bd;--acc:#d4a24e;--ok:#3fa66e;--warn:#e0a23c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;color:var(--acc);font-size:16px}
+.brand a{color:var(--mut);font-weight:400;font-size:13px;margin-left:8px;text-decoration:none}
+.hero{padding:36px 0 14px}
+.hero h1{font-size:26px;line-height:1.3;margin-bottom:10px}
+.hero p{color:var(--mut);font-size:15px}
+h2{font-size:19px;margin:26px 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:9px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.seg{flex:1;min-width:130px;text-align:center;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:11px 12px;cursor:pointer;font-size:14px;font-family:inherit}
+.seg:hover{border-color:var(--acc)}
+.seg.sel{border-color:var(--acc);background:rgba(212,162,78,.12);font-weight:600}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--acc)}
+.big{font-size:22px;font-weight:700;color:var(--acc);min-width:64px;text-align:right}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14.5px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:2px solid var(--acc)}
+.total .t{font-size:16px;font-weight:600}
+.total .v{font-size:26px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.usd{color:var(--mut);font-size:13px;text-align:right;margin-top:4px}
+.note{background:rgba(224,162,60,.1);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--mut);margin:14px 0}
+.note b{color:var(--txt)}
+.verdict{border-radius:10px;padding:13px 15px;font-size:14px;margin-top:14px;border:1px solid var(--line);background:rgba(63,166,110,.08);color:var(--txt)}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:6px 0;color:var(--mut)}
+li b{color:var(--txt)}
+.ctabox{background:linear-gradient(135deg,#1a2236,#141b2c);border:1px solid var(--acc);border-radius:14px;padding:26px;text-align:center;margin:28px 0}
+.ctabox p{color:var(--mut)}
+.btn{display:inline-block;background:var(--acc);color:#1a1408;padding:12px 24px;border-radius:9px;text-decoration:none;font-weight:700;margin:5px}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+footer{border-top:1px solid var(--line);padding:22px 0;margin-top:28px;color:var(--mut);font-size:13px}
+footer a{color:var(--acc);text-decoration:none}
+@media(max-width:520px){.seg{min-width:100%}.hero h1{font-size:22px}.total .v{font-size:22px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand">Huaqing IP · Madrid China<a href="index.html">← Madrid China guide</a><a href="fee-calculator.html">Fee calculator</a><a href="faq.html">FAQ</a></div>
+</div></header>
+
+<div class="hero wrap">
+  <h1>Adding China later: subsequent designation fee &amp; timing</h1>
+  <p>You already have an international registration. China was not among the designated members — or only part of your goods and services was covered. This tool prices a <b>subsequent designation</b> of China (Madrid Art. 3ter) and shows the two things most cost estimates get wrong: the fee is <b>flat, not prorated</b>, and it buys protection only until your <b>existing renewal date</b>.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <div class="field">
+      <label>Mark type</label>
+      <div class="opts">
+        <button type="button" class="seg sel" data-group="kind" data-v="ordinary">Ordinary mark — CHF 220 / 110</button>
+        <button type="button" class="seg" data-group="kind" data-v="collective">Collective / certification — CHF 661 / 331</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Classes covered by the designation of China</label>
+      <div class="row"><input type="range" id="cls" min="1" max="45" value="3" step="1"><div class="big" id="clsOut">3</div></div>
+    </div>
+
+    <div class="field">
+      <label>Years left in the current 10-year term of your international registration</label>
+      <div class="row"><input type="range" id="yrs" min="1" max="10" value="6" step="1"><div class="big" id="yrsOut">6</div></div>
+    </div>
+
+    <div class="field">
+      <label>Is China already designated for all your goods and services?</label>
+      <div class="opts">
+        <button type="button" class="seg sel" data-group="already" data-v="no">No — China is not covered</button>
+        <button type="button" class="seg" data-group="already" data-v="part">Partially covered</button>
+        <button type="button" class="seg" data-group="already" data-v="yes">Yes, fully covered</button>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>WIPO fee component</th><th class="num">CHF</th></tr></thead>
+      <tbody>
+        <tr><td>Basic fee — subsequent designation (Schedule of Fees 5.1)</td><td class="num" id="fBasic">300</td></tr>
+        <tr><td>China individual fee — first class (Notice 9/2026)</td><td class="num" id="fFirst">220</td></tr>
+        <tr><td>China individual fee — additional classes × <span id="fN">2</span></td><td class="num" id="fAdd">220</td></tr>
+        <tr><td>Complementary fee (CHF 100)</td><td class="num">0 — replaced by China's individual fee</td></tr>
+        <tr><td>Supplementary fee for classes over three</td><td class="num">0 — not charged when only individual-fee members are designated</td></tr>
+      </tbody>
+    </table>
+    <div class="total"><div class="t">WIPO fee to add China</div><div class="v" id="total">CHF 1,080</div></div>
+    <div class="usd" id="usd">≈ USD 1,242 at CHF 1 = USD 1.15 (planning only)</div>
+    <div class="usd" id="perYear">Effective cost: CHF 180 per year of remaining protection</div>
+
+    <div class="verdict" id="verdict"></div>
+
+    <div class="note">
+      <b>Next renewal:</b> <span id="renewNote">at the end of the current term you also pay the China renewal individual fee — CHF 441 first class, CHF 220 each additional — plus the CHF 653 renewal basic fee.</span>
+      <b>Official fees only.</b> Your home-office handling fee, a Chinese agent's service fee and translations are additional. China declares an individual fee, so the CHF 100 complementary fee never applies to China; the supplementary fee for a 4th and later class is also not charged where the request covers only members with individual fees (Art. 8(7)(a)(i)).
+    </div>
+  </div>
+
+  <h2>What a subsequent designation can and cannot do</h2>
+  <ul>
+    <li><b>Can</b> add China at any time while the international registration is in force, for <b>all</b> or <b>part</b> of the goods and services already listed (Art. 3ter).</li>
+    <li><b>Can</b> be requested for goods and services not yet covered in China, if China was designated only partially before.</li>
+    <li><b>Cannot</b> add classes, goods or services that are not already in the international registration. To widen the list you need a new international application or a national filing.</li>
+    <li><b>Cannot</b> revive a registration that has lapsed for non-renewal — the IR must be in force on the date the later designation is recorded.</li>
+    <li><b>Does not</b> get its own 10-year term. Protection runs from the date of recording to the <b>expiry of the existing term</b>, then renews with the rest of the registration.</li>
+  </ul>
+
+  <h2>Why the fee looks expensive late in the term</h2>
+  <p style="color:var(--mut);font-size:15px">The Schedule of Fees sets a flat CHF 300 basic fee plus China's individual fee, and states that these fees cover the period between the effective date of the designation and the expiry of the then-current term. There is no official proration. Adding China with eight years left and adding it with one year left cost the same in official fees; the second buys one-eighth of the protection. If China is already a live commercial market for you, the rational move is to add it early in the term; if it is only a contingency, price the flat fee against the years you actually get and plan the renewal budget at the same time.</p>
+
+  <h2>Step by step</h2>
+  <ol>
+    <li><b>Confirm the IR is in force</b> and check the current list of designated members in the WIPO Gazette or your eMadrid workbench.</li>
+    <li><b>Choose total or partial coverage.</b> A partial designation lets you target the classes that matter and keep the rest for later — the basic fee is paid again on each later request, so batching classes into one request saves CHF 300.</li>
+    <li><b>File Form MM4 through eMadrid</b> (recommended) or on paper through your office of origin where the law requires it. Pay CHF 300 plus the China individual fee in Swiss francs.</li>
+    <li><b>WIPO formal examination.</b> An irregularity notice usually gives about three months to fix a defect; the designation is not recorded until it is resolved.</li>
+    <li><b>Recording, publication and notification.</b> The effective date is the date of recording in the International Register (or a later date you request), not the filing date.</li>
+    <li><b>CNIPA substantive examination</b> — up to <b>18 months</b> from notification under Art. 5(2)(b). A provisional refusal must be answered <b>in Chinese by a CNIPA-recorded agent within 15 days of receipt</b>; missing it loses the China designation. <a href="refusal-deadline-tracker.html" style="color:var(--acc)">Calculate the deadline →</a></li>
+  </ol>
+
+  <h2>Later Madrid designation vs a fresh national filing</h2>
+  <table>
+    <thead><tr><th></th><th>Subsequent designation of China</th><th>Direct CNIPA application</th></tr></thead>
+    <tbody>
+      <tr><td>Official cost (3 classes, ordinary)</td><td>CHF 300 + 220 + 2 × 110 = <b>CHF 740</b></td><td>CNY 270 × 3 = <b>CNY 810</b> (online)</td></tr>
+      <tr><td>Term bought</td><td>Only the remainder of the existing 10-year term</td><td>A full 10 years from the new filing date</td></tr>
+      <tr><td>Survives a central attack</td><td>No — falls with the IR</td><td>Yes — independent national right</td></tr>
+      <tr><td>Examination</td><td>CNIPA, up to 18 months</td><td>CNIPA, typically 6–9 months if smooth</td></tr>
+      <tr><td>Chinese agent</td><td>Needed for a refusal response</td><td>Mandatory for foreign applicants</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--mut);font-size:14px;margin-top:6px">A national filing keeps its own filing date and priority, but it does not inherit the IR date. If the IR date matters against a later conflicting application in China, the later designation is the route that preserves it.</p>
+
+  <div class="ctabox">
+    <h2 style="font-size:20px;margin-bottom:8px">Adding China to an existing registration?</h2>
+    <p style="margin-bottom:14px">We check the IR's coverage, batch the classes to avoid paying the CHF 300 basic fee twice, file the MM4, and answer any CNIPA provisional refusal in Chinese.</p>
+    <a class="btn" href="https://calendly.com/huaqingip/30min" target="_blank" rel="noopener">Book free 30-min consult</a>
+    <a class="btn ghost" href="index.html">Madrid China guide</a>
+    <a class="btn ghost" href="route-chooser.html">Madrid or national?</a>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  © 2026 Huaqing Innovation (Huaqing IP / 华青创新) · CNIPA-recorded trademark agency<br>
+  <a href="https://huaqingip.com">Main site</a> · <a href="mailto:ip@huaqingip.com">ip@huaqingip.com</a> · <a href="https://huaqingip.com/china-ip-tools/">Full China IP toolbox</a> · <a href="https://github.com/fangwenhe/madrid-china" target="_blank" rel="noopener">GitHub</a>
+</div></footer>
+
+<script>
+var state={kind:'ordinary',already:'no'};
+var FEE={ordinary:{first:220,add:110,renewFirst:441,renewAdd:220},collective:{first:661,add:331,renewFirst:null,renewAdd:null}};
+var BASIC_SUB=300,BASIC_RENEW=653,USD=1.15;
+
+document.querySelectorAll('.seg').forEach(function(b){
+  b.addEventListener('click',function(){
+    var g=b.dataset.group;
+    document.querySelectorAll('.seg[data-group="'+g+'"]').forEach(function(x){x.classList.remove('sel')});
+    b.classList.add('sel');state[g]=b.dataset.v;calc();
+  });
+});
+document.getElementById('cls').addEventListener('input',calc);
+document.getElementById('yrs').addEventListener('input',calc);
+
+function fmt(n){return n.toLocaleString('en-US')}
+
+function calc(){
+  var n=+document.getElementById('cls').value, y=+document.getElementById('yrs').value;
+  var f=FEE[state.kind];
+  document.getElementById('clsOut').textContent=n;
+  document.getElementById('yrsOut').textContent=y;
+  document.getElementById('fN').textContent=(n-1);
+  document.getElementById('fBasic').textContent=fmt(BASIC_SUB);
+  document.getElementById('fFirst').textContent=fmt(f.first);
+  document.getElementById('fAdd').textContent=fmt(f.add*(n-1));
+  var total=BASIC_SUB+f.first+f.add*(n-1);
+  document.getElementById('total').textContent='CHF '+fmt(total);
+  document.getElementById('usd').textContent='≈ USD '+fmt(Math.round(total*USD))+' at CHF 1 = USD 1.15 (planning only)';
+  document.getElementById('perYear').textContent='Effective official cost: CHF '+fmt(Math.round(total/y))+' per year of remaining protection ('+y+(y===1?' year':' years')+')';
+
+  var renewText=(f.renewFirst===null)?'the China renewal individual fee for collective/certification marks (check the live WIPO schedule before paying)':'CHF '+fmt(BASIC_RENEW+f.renewFirst+f.renewAdd*(n-1))+' (CHF 653 basic + '+fmt(f.renewFirst)+' first class + '+fmt(f.renewAdd*(n-1))+' additional)';
+  document.getElementById('renewNote').textContent='at the end of the current term you also pay the China renewal individual fee for the same classes — '+renewText+'. Renewal is due every 10 years and a six-month grace period carries a 50% surcharge.';
+
+  var v=document.getElementById('verdict');
+  if(state.already==='yes'){
+    v.textContent='China is already designated for all your goods and services — there is nothing to add, and no fee is due. A second designation for the same scope would be refused as redundant. Check the renewal date instead.';
+  }else if(state.already==='part'){
+    v.textContent='China is partially covered: a subsequent designation can extend protection to the goods and services not yet covered, without adding anything outside the international registration. Pay the CHF 300 basic fee plus China individual fees for the classes you are adding.';
+  }else if(y<=2){
+    v.textContent='Only '+y+(y===1?' year':' years')+' remain, but the fee is not prorated — you pay CHF '+fmt(total)+' for that short window and then the renewal fee on top. If China is not commercially live yet, consider filing nationally or designating China at the next term instead; if you need protection now, add it and budget the renewal together.';
+  }else{
+    v.textContent='China is not covered. The official fee is CHF '+fmt(total)+' flat, covering '+y+' years until your existing renewal date; protection in China begins on the date the designation is recorded, not on the date you file.';
+  }
+}
+calc();
+</script>
+</body>
+</html>
